@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Semáforo Interactivo</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            text-align: center;
+            max-width: 400px;
+            width: 100%;
+        }
+
+        h1 {
+            color: #333;
+            margin-bottom: 30px;
+            font-size: 2rem;
+        }
+
+        .semaforo {
+            background: #2c3e50;
+            border-radius: 25px;
+            padding: 30px 20px;
+            margin: 30px auto;
+            width: 150px;
+            box-shadow: inset 0 0 20px rgba(0,0,0,0.3);
+        }
+
+        .luz {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            margin: 15px auto;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: inset 0 0 20px rgba(0,0,0,0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .luz:hover {
+            transform: scale(1.1);
+            box-shadow: 0 0 30px rgba(255,255,255,0.3);
+        }
+
+        .luz.roja {
+            background: #e74c3c;
+        }
+
+        .luz.roja.activa {
+            background: #ff4757;
+            box-shadow: 0 0 30px #ff4757;
+        }
+
+        .luz.amarilla {
+            background: #f39c12;
+        }
+
+        .luz.amarilla.activa {
+            background: #ffa502;
+            box-shadow: 0 0 30px #ffa502;
+        }
+
+        .luz.verde {
+            background: #27ae60;
+        }
+
+        .luz.verde.activa {
+            background: #2ed573;
+            box-shadow: 0 0 30px #2ed573;
+        }
+
+        .contador {
+            margin: 20px 0;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 10px;
+        }
+
+        .contador h3 {
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .contadores {
+            display: flex;
+            justify-content: space-around;
+            margin: 10px 0;
+        }
+
+        .contador-item {
+            text-align: center;
+        }
+
+        .contador-numero {
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .rojo-count { color: #e74c3c; }
+        .amarillo-count { color: #f39c12; }
+        .verde-count { color: #27ae60; }
+
+        .boton-enviar {
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 25px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 20px;
+            width: 100%;
+        }
+
+        .boton-enviar:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+
+        .boton-enviar:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .mensaje {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 10px;
+            font-weight: bold;
+            display: none;
+        }
+
+        .mensaje.exito {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .mensaje.error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+
+        .instrucciones {
+            background: #e3f2fd;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            color: #1565c0;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 20px;
+            }
+            
+            h1 {
+                font-size: 1.5rem;
+            }
+            
+            .luz {
+                width: 60px;
+                height: 60px;
+            }
+            
+            .semaforo {
+                width: 120px;
+                padding: 20px 15px;
+            }
+        }
+    </style>
+<style type="text/css">
+.grande { font-size: 60px; }
+</style>
+<script>
+// Escribir aqui el código Javascript
+</script>
+</head>
+<body>
+    <div class="container">
+        <h1>🚦 Semáforo Interactivo</h1>
+        
+        <div class="instrucciones">
+            <strong>Instrucciones:</strong> Haz clic en las luces del semáforo para seleccionar tu respuesta. Puedes elegir múltiples opciones.
+        </div>
+
+        <div class="semaforo">
+            <button class="luz roja" id="luzRoja" onclick="toggleLuz('roja')"></button>
+            <button class="luz amarilla" id="luzAmarilla" onclick="toggleLuz('amarilla')"></button>
+            <button class="luz verde" id="luzVerde" onclick="toggleLuz('verde')"></button>
+        </div>
+
+        <div class="contador">
+            <h3>Selecciones actuales:</h3>
+            <div class="contadores">
+                <div class="contador-item">
+                    <div class="contador-numero rojo-count" id="contadorRojo">0</div>
+                    <div>Rojo</div>
+                </div>
+                <div class="contador-item">
+                    <div class="contador-numero amarillo-count" id="contadorAmarillo">0</div>
+                    <div>Amarillo</div>
+                </div>
+                <div class="contador-item">
+                    <div class="contador-numero verde-count" id="contadorVerde">0</div>
+                    <div>Verde</div>
+                </div>
+            </div>
+        </div>
+
+        <button class="boton-enviar" onclick="enviarRespuesta()" id="botonEnviar">
+            📊 Enviar Respuesta
+        </button>
+
+        <div class="mensaje" id="mensaje"></div>
+    </div>
+
+    <script>
+        // IMPORTANTE: Reemplaza esta URL con la URL de tu Apps Script
+        // Debe ser algo como: 'https://script.google.com/macros/s/ABC123.../exec'
+        const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxo8rtLBPFlhms9tGZeVsu_zzd5kMuIUVPk5Atjqm2QpTc9EIXhNcR3nplwiUoCNutv/exec';
+        
+        let selecciones = {
+            roja: false,
+            amarilla: false,
+            verde: false
+        };
+
+        function toggleLuz(color) {
+            const luz = document.getElementById(`luz${color.charAt(0).toUpperCase() + color.slice(1)}`);
+            
+            selecciones[color] = !selecciones[color];
+            
+            if (selecciones[color]) {
+                luz.classList.add('activa');
+            } else {
+                luz.classList.remove('activa');
+            }
+            
+            actualizarContadores();
+        }
+
+        function actualizarContadores() {
+            document.getElementById('contadorRojo').textContent = selecciones.roja ? 1 : 0;
+            document.getElementById('contadorAmarillo').textContent = selecciones.amarilla ? 1 : 0;
+            document.getElementById('contadorVerde').textContent = selecciones.verde ? 1 : 0;
+        }
+
+        async function enviarRespuesta() {
+            // Verificar que se haya configurado la URL
+            if (SCRIPT_URL === 'TU_URL_DE_APPS_SCRIPT_AQUI') {
+                mostrarMensaje('⚠️ Por favor, configura la URL de tu Apps Script en el código.', 'error');
+                return;
+            }
+
+            // Verificar que se haya seleccionado al menos una opción
+            if (!selecciones.roja && !selecciones.amarilla && !selecciones.verde) {
+                mostrarMensaje('⚠️ Por favor, selecciona al menos una luz del semáforo.', 'error');
+                return;
+            }
+
+            const boton = document.getElementById('botonEnviar');
+            boton.disabled = true;
+            boton.textContent = '📤 Enviando...';
+
+            try {
+                const datos = {
+                    rojo: selecciones.roja ? 1 : 0,
+                    amarillo: selecciones.amarilla ? 1 : 0,
+                    verde: selecciones.verde ? 1 : 0
+                };
+
+                console.log('Enviando datos:', datos);
+                console.log('URL:', SCRIPT_URL);
+
+                const response = await fetch(SCRIPT_URL, {
+                    method: 'POST',
+                    mode: 'no-cors',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(datos)
+                });
+
+                // Con mode: 'no-cors', no podemos leer la respuesta
+                // Pero si llegamos aquí sin error, asumimos que funcionó
+                mostrarMensaje('✅ ¡Respuesta enviada correctamente a Google Sheets!', 'exito');
+                reiniciarSemaforo();
+
+            } catch (error) {
+                console.error('Error completo:', error);
+                mostrarMensaje('❌ Error al enviar la respuesta: ' + error.message, 'error');
+            } finally {
+                boton.disabled = false;
+                boton.textContent = '📊 Enviar Respuesta';
+            }
+        }
+
+        function mostrarMensaje(texto, tipo) {
+            const mensaje = document.getElementById('mensaje');
+            mensaje.textContent = texto;
+            mensaje.className = `mensaje ${tipo}`;
+            mensaje.style.display = 'block';
+            
+            // Ocultar mensaje después de 5 segundos
+            setTimeout(() => {
+                mensaje.style.display = 'none';
+            }, 5000);
+        }
+
+        function reiniciarSemaforo() {
+            selecciones = { roja: false, amarilla: false, verde: false };
+            
+            document.getElementById('luzRoja').classList.remove('activa');
+            document.getElementById('luzAmarilla').classList.remove('activa');
+            document.getElementById('luzVerde').classList.remove('activa');
+            
+            actualizarContadores();
+        }
+
+        // Inicializar contadores
+        actualizarContadores();
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'96ef3e29134a19a7',t:'MTc1NTE2MTgyNy4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><iframe height="1" width="1" style="position: absolute; top: 0px; left: 0px; border: medium; visibility: hidden;"></iframe>
+
+
+</body></html>
